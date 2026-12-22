@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 329 96" role="img" aria-labelledby="title">
+ <title id="title">vizmy.</title>
+ <rect width="96" height="96" rx="22" fill="#173A2D"/>
+ <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M24 27 48 64Q56 76 64 63" stroke="#BFE86C" stroke-width="11"/>
+  <path d="M72 27 48 64Q40 76 32 63" stroke="#173A2D" stroke-width="16"/>
+  <path d="M72 27 48 64Q40 76 32 63" stroke="#F8F7F3" stroke-width="11"/>
+ </g>
+ <g fill="none" stroke="#173A2D" stroke-width="11.5" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M117 36 132 64 147 36"/>
+  <path d="M160 36V64"/>
+  <path d="M176 36H200L175 64H201"/>
+  <path d="M214 64V36M214 48C214 32 237 30 237 48V64M237 48C237 32 260 30 260 48V64"/>
+  <path d="M275 36 288 61M301 36Q294 58 281 80"/>
+ </g>
+ <circle cx="160" cy="22.5" r="6" fill="#173A2D"/>
+ <circle cx="319" cy="64" r="6" fill="#173A2D"/>
+</svg>

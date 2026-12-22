@@ -1,6 +1,6 @@
 'use strict';
-const VERSION='2.0', CACHE='vizmy-2-0';
-const FILES=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./styles.css','./app.js','./data.js','./flows.js','./flows.css','./assist.js','./assist.css','./community.js','./community.css','./map.js','./market.js','./market.css'];
+const VERSION='3.0', CACHE='vizmy-3-0';
+const FILES=['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./brand-mark.svg','./brand-wordmark.svg','./favicon.svg','./styles.css','./app.js','./data.js','./flows.js','./flows.css','./assist.js','./assist.css','./community.js','./community.css','./map.js','./market.js','./market.css'];
 const scope=new URL(self.registration.scope);
 const canon=f=>{const u=new URL(f,scope);if(/\.(css|js)$/.test(u.pathname))u.searchParams.set('v',VERSION);return u};
 self.addEventListener('install',ev=>ev.waitUntil((async()=>{

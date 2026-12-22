@@ -23,3 +23,26 @@ const state2=w2.Vizmy.getState();assert.equal(state2.items.length,37);assert.equ
 assert(w2.VizmyCommunity&&w2.VizmyMarket&&w2.VizmyMap);
 const M=w2.VizmyMap;assert.equal(M.distance([50,30],[50,30]),0);assert(M.distance([50,30],[51,30])>110&&M.distance([50,30],[51,30])<112);const mapped=M.project([49.84,24.03],12),restored=M.inverse(...mapped,12);assert(Math.abs(restored[0]-49.84)<1e-8);assert(Math.abs(restored[1]-24.03)<1e-8);
 console.log('PASS: 2.0 illustrative WebP catalog, v1 to v2 migration, user photo preserved, booking/profile/chat/favorites untouched, dark theme, complete JS module load order, map math.');
+// Vizmy 3.0 shell: active bottom tabs retain key routes; all expanded modules render with DOM stubs.
+assert.equal(state2.items[0].image,seed.items[0].image);
+assert(oldElems.main.innerHTML.includes('Знайди потрібне поруч.'));
+const shellMarkup=oldElems.shell.innerHTML;const mobile=shellMarkup.match(/<nav class="mobile-nav"[^>]*>(.*?)<\/nav>/s)?.[1]||'';
+for(const route of ['home','catalog','add','bookings','profile'])assert(mobile.includes('data-view="'+route+'"'),'missing mobile route: '+route);
+assert(shellMarkup.includes('data-theme-toggle'));
+const elements3={};
+function richNode(){
+ const inner={innerHTML:'',textContent:'',isConnected:true,scrollHeight:0,scrollTop:0,classList:{add(){},remove(){},toggle(){}},addEventListener(){},setAttribute(){},append(){},querySelectorAll(){return []},_children:{},querySelector(k){return this._children[k]??(this._children[k]=richNode())}};
+ inner.elements=new Proxy({}, {get:(target,key)=>target[key]??(target[key]={value:key==='start'?'2027-01-01':key==='end'?'2027-01-02':key==='mode'?'rent':key==='price'||key==='deposit'?'100':'',files:[]})});
+ return inner;
+}
+const w3={addEventListener(){},scrollTo(){}},doc3={documentElement:{dataset:{}},getElementById:id=>elements3[id]??(elements3[id]=richNode()),addEventListener(){},createElement:()=>richNode()};
+const ctx3={...ctx,window:w3,document:doc3,location:{hash:'',href:'https://example.github.io/Vizmy/',hostname:'example.github.io',protocol:'https:',pathname:'/Vizmy/'},history:{pushState(){}},localStorage:{getItem:()=>null,setItem(){}},fetch:async()=>{throw Error('Static Pages mock')},URL};
+for(const file of ['data.js','flows.js','assist.js','community.js','market.js','map.js','app.js'])vm.runInNewContext(fs.readFileSync(path.join(__dirname,file),'utf8'),ctx3);
+const shell3=w3.Vizmy,main3=elements3.main;
+let routes=['home','catalog','map','favorites','item','bookings','add','profile','messages','my-listings','edit','assist','services','hub','circle','kits','requests','pass','impact','coshare','swap','pro','notifications','account','market'];
+for(const route of routes){
+ shell3.navigate(route,route==='item'||route==='edit'?'viz-001':undefined);
+ assert(!main3.innerHTML.includes('Не вдалося відкрити сторінку'),'render exception: '+route);
+ assert(!main3.innerHTML.includes('Сторінку не знайдено'),'missing route: '+route);
+}
+setImmediate(()=>{assert(main3.querySelector('.vm-content').innerHTML.includes('Сервер недоступний'));console.log('PASS: all 25 route render dispatches and server-unavailable fallback, mobile navigation, theme control, 3.0 landing page.');});
